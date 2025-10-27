@@ -1,1 +1,71 @@
+  # EMG-Controlled Prosthetic Hand 🦾
 
+This project uses an ESP32 and an EMG (Electromyography) sensor to control a servo motor, allowing you to open and close a prosthetic hand or bionic arm simply by flexing your arm muscles. It reads the electrical signals from your muscles and translates them into physical motion for the servo.
+
+This code is designed for the **ESP32** microcontroller.
+
+[Add a photo or GIF of your bionic arm project in action here!]
+
+## ✨ Features
+
+* 💪 **Muscle-Activated Control:** Open and close the hand by flexing and relaxing your arm.
+* ⚡ **Real-Time Response:** Reads EMG signals to provide immediate servo feedback.
+* 🌊 **Signal Smoothing:** Implements a moving average filter to prevent servo jitter and ensure smooth, controlled motion.
+* 🛠️ **Tunable Thresholds:** Easily adjust `relaxThreshold` and `contractThreshold` in the code to calibrate the device for your specific muscle strength and sensor.
+
+## Hardware Required
+
+* **Microcontroller:** 1x ESP32 Development Board
+* **Sensor:** 1x EMG Sensor (e.g., Gravity EMG Sensor, MyoWare Muscle Sensor)
+* **Actuator:** 1x Servo Motor (e.g., MG90S or a stronger servo depending on your hand's design)
+* **Power:** A 5V power supply (highly recommended for the servo)
+* **Misc:** Jumper wires and a breadboard
+
+## Software & Libraries
+
+1.  **[Arduino IDE](https://www.arduino.cc/en/software)**
+2.  **[ESP32 Board Support for Arduino](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html)**
+    * Add this URL to your "Additional Board Manager URLs" in preferences:
+        `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json`
+3.  **[ESP32Servo Library](https://github.com/madhephaestus/ESP32Servo)**
+    * Install this via the Arduino IDE's Library Manager (`Sketch` > `Include Library` > `Manage Libraries...`)
+
+## Wiring Diagram
+
+| Component | Pin | ESP32 Pin |
+| :--- | :--- | :--- |
+| **EMG Sensor** | `Signal Out` | `GPIO 34` (ADC1_CH6) |
+| | `VCC (+)` | `3.3V` |
+| | `GND (-)` | `GND` |
+| **Servo Motor** | `Signal` | `GPIO 21` |
+| | `VCC (+)` | `5V (External Supply)` |
+| | `GND (-)` | `GND (Common with ESP32)` |
+
+**⚠️ Important Power Note:**
+Do NOT try to power the servo motor directly from the ESP32's `3.3V` or `5V` pins. Servos draw too much current and will cause the ESP32 to crash or reset. Always use a separate 5V power supply (like a wall adapter or battery pack) for the servo. **Remember to connect the `GND` of the external power supply to the `GND` of the ESP32.**
+
+## 🚀 How to Use
+
+1.  **Assemble:** Build the circuit according to the wiring diagram above.
+2.  **Install:** Make sure you have the Arduino IDE, ESP32 board support, and the `ESP32Servo` library installed.
+3.  **Upload:** Open the `.ino` file in the Arduino IDE, select your ESP32 board and COM port, and click Upload.
+4.  **Calibrate (The Most Important Step!):**
+    * Place the EMG sensor electrodes on your forearm.
+    * Open the **Serial Monitor** in the Arduino IDE (set baud rate to **115200**).
+    * **Relax your arm** completely. Look at the "Smoothed EMG" values being printed. Note this number. This will be your `relaxThreshold`.
+    * **Flex your arm** (clench your fist). Look at the values. Note this number. This will be your `contractThreshold`.
+    * In the code, update these two variables with your new values:
+        ```cpp
+        int relaxThreshold = 160;    // <-- CHANGE THIS to your relaxed value
+        int contractThreshold = 300; // <-- CHANGE THIS to your contracted value
+        ```
+5.  **Re-upload:** Upload the code one more time with your new, calibrated thresholds.
+6.  **Done!** Your bionic hand should now respond to your muscle movements.
+
+## 🤝 Contributing
+
+Pull requests are welcome! If you have improvements or bug fixes, feel free to fork the repo and submit a PR.
+
+## 📄 License
+
+This project is licensed under the MIT License. See the `LICENSE` file for details.
